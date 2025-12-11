@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.securehome2">
+
+<!--     =================================================================  -->
+<!--     [1] PERMISOS LEGACY (COMPATIBILIDAD ANDROID 11 O MENOS)            -->
+<!--     Estos permisos son la base. Obligatorios para evitar               -->
+<!--     cierres en teléfonos antiguos.                                     -->
+<!--     =================================================================  -->
+
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+<!--    =================================================================   -->
+<!--    [2] PERMISOS DE UBICACIÓN (EL "PEAJE" DEL ESCÁNER BLE)              -->
+<!--    Android exige GPS (Fine Location) para usar BLE.                    -->
+<!--    ¿Por qué? Porque el Bluetooth permite triangular la ubicación.      -->
+<!--    SIN ESTE PERMISO, EL ESCÁNER NO ENCUENTRA NADA.                     -->
+<!--    =================================================================   -->
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+<!--     =================================================================  -->
+<!--    [3] PERMISOS MODERNOS (ANDROID 12 / SAMSUNG S20)                    -->
+<!--    En Android 12, Google separó los permisos por seguridad.            -->
+<!--    SCAN: Solo para buscar. CONNECT: Solo para conectar.                -->
+<!--    Si faltan, la app se cierra automáticamente.                        -->
+<!--    =================================================================   -->
+
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        tools:targetApi="s" />
+
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+<!--    =================================================================   -->
+<!--    [4] HARDWARE                                                        -->
+<!--    required="false" permite instalar la app en emuladores.             -->
+<!--    =================================================================   -->
+
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
+
+<!--    ================================================================= -->
+<!--    [5] CONFIGURACIÓN DE LA APLICACIÓN                                -->
+<!--    ================================================================= -->
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SecureHome2"
+        tools:targetApi="31">
+
+<!--        'exported=true' es OBLIGATORIO en Android 12.           -->
+<!--        Sin esto, el sistema no sabe cómo lanzar la actividad.  -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.SecureHome2">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
